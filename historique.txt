@@ -1,0 +1,25 @@
+
+# Historique des commandes du TP Docker
+
+# 1. Préparation des fichiers
+# (Fichiers app.py, Dockerfile et requirements.txt créés via VS Code)
+
+# 2. Construction de l'image
+docker build -t lucien-flask-app .
+
+# 3. Test local du conteneur
+docker run -d -p 5000:5000 --name test-container lucien-flask-app
+
+# 4. Publication sur Docker Hub
+docker login
+docker tag lucien-flask-app luciensas1/lucien-flask-app:latest
+docker push luciensas1/lucien-flask-app:latest
+
+# 5. Envoi vers GitHub
+git init
+git add .
+git commit -m 'TP Docker terminé'
+git branch -M main
+git remote add origin https://github.com/SassaLucien/tp-docker-flask.git
+git push -u origin main
+
